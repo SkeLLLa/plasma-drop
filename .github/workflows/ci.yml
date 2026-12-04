@@ -43,7 +43,7 @@ jobs:
           persist-credentials: false
       # mise 2026.10.14, pinned by checksum. mise.lock pins the tools (the action adds --locked).
       - name: Install bats (version from .mise.toml)
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2026.10.14
           sha256: 50be7185bcf75929f01cc5630276bcb43ca367f7c5b176e2580903d28c611dc4
@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           advanced-security: false
 
@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
       # mise 2026.10.14, pinned by checksum. mise.lock pins the tools (the action adds --locked).
       - name: Install jactionlint, shellcheck, bats (versions from .mise.toml)
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2026.10.14
           sha256: 50be7185bcf75929f01cc5630276bcb43ca367f7c5b176e2580903d28c611dc4
@@ -123,7 +123,7 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/master' }}
       # mise 2026.10.14, pinned by checksum. mise.lock pins the tools (the action adds --locked).
       - name: Install cccc (version from .mise.toml)
-        uses: jdx/mise-action@90f833d396d0cc3674b631d2d225e306476c303a # v5.2.10
+        uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           version: 2026.10.14
           sha256: 50be7185bcf75929f01cc5630276bcb43ca367f7c5b176e2580903d28c611dc4
@@ -149,7 +149,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run fallow (version from .mise.toml)
-        uses: fallow-rs/fallow@b802ddc49a09ad9df4e9894cdd465f5b51b1b0c8 # v3.45.0
+        uses: fallow-rs/fallow@4c2eede9e2335822a275bf1bbd2a9023286d25a4 # v3.49.0
         with:
           version: 3.37.0
           config: fallow.toml
@@ -237,7 +237,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install cargo-deny
-        uses: taiki-e/install-action@75a7c0f87bd666af3cdb75c5b9e9d03ab6044e6f # v2.90.6
+        uses: taiki-e/install-action@073e1fd0bc889c9aee68dbaaa927cde1b5653a83 # v2.90.11
         with:
           tool: cargo-deny@0.20.2
       - name: Check licenses, bans, sources and advisories
