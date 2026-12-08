@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.18.4](https://github.com/SkeLLLa/plasma-drop/compare/v1.18.3...v1.18.4) - 2026-12-08
+
+### Fixed
+
+- *(deps)* bump serde_json to 1.0.157 and pin-project-lite to 0.2.19
+
 ## [1.18.3](https://github.com/SkeLLLa/plasma-drop/compare/v1.18.2...v1.18.3) - 2026-11-30
 
 ### Other

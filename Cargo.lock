@@ -372,7 +372,7 @@ checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
 
 [[package]]
 name = "plasma-drop"
-version = "1.18.3"
+version = "1.18.4"
 dependencies = [
  "anyhow",
  "async-trait",
