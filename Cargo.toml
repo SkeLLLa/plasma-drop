@@ -17,6 +17,7 @@ exclude = [
   "/.gitignore",
   "/.mcp.json",
   "/.mise.toml",
+  "/mise.lock",
   "/.zed/",
   "/AGENTS.md",
   "/Makefile",
