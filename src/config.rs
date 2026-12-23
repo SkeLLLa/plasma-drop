@@ -5,6 +5,7 @@ use serde::Deserialize;
 use std::collections::HashSet;
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 /// `animation.duration_ms` when unset.
 const DEFAULT_ANIMATION_DURATION_MS: u16 = 150;
@@ -12,6 +13,10 @@ const DEFAULT_ANIMATION_DURATION_MS: u16 = 150;
 const DEFAULT_ANIMATION_FRAME_DELAY_MS: u16 = 16;
 /// Upper bound on `animation.duration_ms`; longer animations are rejected at load time.
 const MAX_ANIMATION_DURATION_MS: u16 = 2_000;
+/// Upper bound on `hotkey_debounce_ms`; longer windows are rejected at load time.
+const MAX_HOTKEY_DEBOUNCE_MS: u16 = 5_000;
+/// Hotkey debounce window used when the config does not set one.
+pub const DEFAULT_HOTKEY_DEBOUNCE: Duration = Duration::from_millis(400);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum AttachMode {
@@ -90,6 +95,8 @@ pub struct AnimationConfig {
 pub struct Config {
     pub apps: Vec<AppConfig>,
     pub log_level: String,
+    /// Repeated presses of the same hotkey within this window are ignored.
+    pub hotkey_debounce: Duration,
 }
 
 #[derive(Debug, Clone)]
@@ -115,6 +122,7 @@ struct RawConfig {
     #[serde(rename = "app", default)]
     apps: Vec<RawAppConfig>,
     log_level: Option<String>,
+    hotkey_debounce_ms: Option<u16>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -180,6 +188,13 @@ impl Config {
                     ),
                 }
             }
+        };
+        let hotkey_debounce = match raw.hotkey_debounce_ms {
+            None => DEFAULT_HOTKEY_DEBOUNCE,
+            Some(ms) if ms > MAX_HOTKEY_DEBOUNCE_MS => {
+                bail!("hotkey_debounce_ms must not exceed {MAX_HOTKEY_DEBOUNCE_MS}")
+            }
+            Some(ms) => Duration::from_millis(u64::from(ms)),
         };
         let mut names = HashSet::new();
         let mut hotkeys = HashSet::new();
@@ -264,7 +279,11 @@ impl Config {
             });
         }
 
-        Ok(Self { apps, log_level })
+        Ok(Self {
+            apps,
+            log_level,
+            hotkey_debounce,
+        })
     }
 }
 
@@ -559,11 +578,13 @@ mod tests {
         PlacementConfig, PlacementMetric, PlacementPosition, RawAppConfig, RawConfig,
     };
     use std::path::PathBuf;
+    use std::time::Duration;
 
     const fn make_raw(apps: Vec<RawAppConfig>) -> RawConfig {
         RawConfig {
             apps,
             log_level: None,
+            hotkey_debounce_ms: None,
         }
     }
 
@@ -626,6 +647,28 @@ mod tests {
         .unwrap();
         assert_eq!(config.apps[0].hotkey.sequence(), "Meta");
         assert_eq!(config.apps[1].hotkey.sequence(), "Meta+K");
+    }
+
+    #[test]
+    fn hotkey_debounce_defaults_to_400ms() {
+        let config = Config::from_raw(make_raw(vec![app("terminal", "ctrl+grave")])).unwrap();
+        assert_eq!(config.hotkey_debounce, Duration::from_millis(400));
+    }
+
+    #[test]
+    fn accepts_hotkey_debounce_ms() {
+        let mut raw = make_raw(vec![app("terminal", "ctrl+grave")]);
+        raw.hotkey_debounce_ms = Some(50);
+        let config = Config::from_raw(raw).unwrap();
+        assert_eq!(config.hotkey_debounce, Duration::from_millis(50));
+    }
+
+    #[test]
+    fn rejects_hotkey_debounce_above_limit() {
+        let mut raw = make_raw(vec![app("terminal", "ctrl+grave")]);
+        raw.hotkey_debounce_ms = Some(5_001);
+        let err = Config::from_raw(raw).unwrap_err();
+        assert!(err.to_string().contains("hotkey_debounce_ms"));
     }
 
     #[test]
