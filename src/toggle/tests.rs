@@ -1,8 +1,8 @@
-use super::{HOTKEY_DEBOUNCE_WINDOW, SPAWN_POLL_TIMEOUT, ToggleService, should_ignore_shortcut};
+use super::{SPAWN_POLL_TIMEOUT, ToggleService, should_ignore_shortcut};
 use crate::app_registry::{AppRegistry, ManagedApp, RestorePlacement, RestoreState};
 use crate::config::{
     AnimationConfig, AnimationDirection, AnimationEasing, AnimationStyle, AppConfig, AttachMode,
-    HideBehavior, PlacementConfig, PlacementMetric, PlacementPosition,
+    DEFAULT_HOTKEY_DEBOUNCE, HideBehavior, PlacementConfig, PlacementMetric, PlacementPosition,
 };
 use crate::hotkey::Hotkey;
 use crate::screen::ScreenInfo;
@@ -23,16 +23,49 @@ fn ignores_repeated_shortcut_within_debounce_window() {
     let now = Instant::now();
     let mut recent_hotkeys = HashMap::new();
 
-    assert!(!should_ignore_shortcut(&mut recent_hotkeys, "test", now));
+    assert!(!should_ignore_shortcut(
+        &mut recent_hotkeys,
+        "test",
+        now,
+        DEFAULT_HOTKEY_DEBOUNCE
+    ));
     assert!(should_ignore_shortcut(
         &mut recent_hotkeys,
         "test",
-        now + Duration::from_millis(50)
+        now + Duration::from_millis(50),
+        DEFAULT_HOTKEY_DEBOUNCE
     ));
     assert!(!should_ignore_shortcut(
         &mut recent_hotkeys,
         "test",
-        now + HOTKEY_DEBOUNCE_WINDOW + Duration::from_millis(20)
+        now + DEFAULT_HOTKEY_DEBOUNCE + Duration::from_millis(20),
+        DEFAULT_HOTKEY_DEBOUNCE
+    ));
+}
+
+#[test]
+fn debounce_honours_a_custom_window() {
+    let now = Instant::now();
+    let window = Duration::from_millis(50);
+    let mut recent_hotkeys = HashMap::new();
+
+    assert!(!should_ignore_shortcut(
+        &mut recent_hotkeys,
+        "test",
+        now,
+        window
+    ));
+    assert!(should_ignore_shortcut(
+        &mut recent_hotkeys,
+        "test",
+        now + Duration::from_millis(40),
+        window
+    ));
+    assert!(!should_ignore_shortcut(
+        &mut recent_hotkeys,
+        "test",
+        now + Duration::from_millis(100),
+        window
     ));
 }
 
@@ -44,10 +77,16 @@ fn debounce_uses_press_time_in_any_order() {
     assert!(!should_ignore_shortcut(
         &mut recent_hotkeys,
         "test",
-        t0 + Duration::from_millis(200)
+        t0 + Duration::from_millis(200),
+        DEFAULT_HOTKEY_DEBOUNCE
     ));
     // An earlier press handled later is still within the window and does not panic.
-    assert!(should_ignore_shortcut(&mut recent_hotkeys, "test", t0));
+    assert!(should_ignore_shortcut(
+        &mut recent_hotkeys,
+        "test",
+        t0,
+        DEFAULT_HOTKEY_DEBOUNCE
+    ));
 }
 
 #[tokio::test]

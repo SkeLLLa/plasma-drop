@@ -1,6 +1,6 @@
 use crate::animation::{TransitionPhase, TransitionPlan, WindowState};
 use crate::app_registry::{AppRegistry, ManagedApp, RestorePlacement, RestoreState};
-use crate::config::{AppConfig, AttachMode, HideBehavior};
+use crate::config::{AppConfig, AttachMode, DEFAULT_HOTKEY_DEBOUNCE, HideBehavior};
 use crate::screen::{ScreenInfo, hidden_rect_for_screens};
 use crate::wm::{
     Decorations, FrameGeometry, ManagedWindow, Minimized, ModesLeft, Point, WindowManager,
@@ -16,7 +16,6 @@ use tracing::{debug, info, warn};
 
 mod spawn;
 
-const HOTKEY_DEBOUNCE_WINDOW: Duration = Duration::from_millis(400);
 /// How long to wait for a spawned app's window before giving up.
 const SPAWN_POLL_TIMEOUT: Duration = Duration::from_secs(10);
 const SPAWN_POLL_INTERVAL: Duration = Duration::from_millis(250);
@@ -82,6 +81,7 @@ pub struct ToggleService {
     kwin: Arc<dyn WindowManager>,
     screens: Arc<Mutex<Vec<ScreenInfo>>>,
     recent_hotkeys: Arc<Mutex<HashMap<String, Instant>>>,
+    hotkey_debounce: Duration,
 }
 
 impl ToggleService {
@@ -99,7 +99,15 @@ impl ToggleService {
             kwin,
             screens: Arc::new(Mutex::new(screens)),
             recent_hotkeys: Arc::new(Mutex::new(HashMap::new())),
+            hotkey_debounce: DEFAULT_HOTKEY_DEBOUNCE,
         }
+    }
+
+    /// Sets how long repeated presses of the same hotkey are ignored for.
+    #[must_use]
+    pub const fn with_hotkey_debounce(mut self, window: Duration) -> Self {
+        self.hotkey_debounce = window;
+        self
     }
 
     /// Toggles the app bound to `shortcut_id`; `pressed_at` is when the press reached the
@@ -129,7 +137,12 @@ impl ToggleService {
 
     async fn should_ignore_shortcut(&self, shortcut_id: &str, pressed_at: Instant) -> bool {
         let mut recent_hotkeys = self.recent_hotkeys.lock().await;
-        should_ignore_shortcut(&mut recent_hotkeys, shortcut_id, pressed_at)
+        should_ignore_shortcut(
+            &mut recent_hotkeys,
+            shortcut_id,
+            pressed_at,
+            self.hotkey_debounce,
+        )
     }
 
     /// Shows `app_name`, hiding whichever app is visible, or hides it when it is the visible
@@ -880,15 +893,13 @@ fn should_ignore_shortcut(
     recent_hotkeys: &mut HashMap<String, Instant>,
     shortcut_id: &str,
     now: Instant,
+    window: Duration,
 ) -> bool {
     // `saturating_duration_since` never panics on reordered instants.
-    recent_hotkeys
-        .retain(|_, instant| now.saturating_duration_since(*instant) <= HOTKEY_DEBOUNCE_WINDOW);
+    recent_hotkeys.retain(|_, instant| now.saturating_duration_since(*instant) <= window);
 
     match recent_hotkeys.get(shortcut_id) {
-        Some(previous) if now.saturating_duration_since(*previous) <= HOTKEY_DEBOUNCE_WINDOW => {
-            true
-        }
+        Some(previous) if now.saturating_duration_since(*previous) <= window => true,
         _ => {
             recent_hotkeys.insert(shortcut_id.to_string(), now);
             false

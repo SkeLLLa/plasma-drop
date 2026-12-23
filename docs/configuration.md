@@ -10,6 +10,7 @@ for options that behave differently or are ignored there.
 ## Top-Level Fields
 
 - `log_level`: optional log level. One of `error`, `warn`, `info`, `debug`, `trace`, `off`. Defaults to `error`.
+- `hotkey_debounce_ms`: optional window in milliseconds during which repeated presses of the same hotkey are ignored. Defaults to `400`; `0` disables debouncing; at most `5000`.
 
 The effective log level is resolved with the following priority (highest first):
 

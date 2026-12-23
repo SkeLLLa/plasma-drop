@@ -1,5 +1,6 @@
 # log_level = "error"  # error | warn | info | debug | trace | off (default: error)
 #                        # Override with --log-level CLI flag or RUST_LOG env var.
+# hotkey_debounce_ms = 400  # ignore repeated presses of a hotkey within this window (0-5000, default: 400)
 
 [[app]]
 name = "dolphin"

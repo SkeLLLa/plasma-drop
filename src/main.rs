@@ -147,7 +147,8 @@ async fn main() -> Result<()> {
         Arc::clone(&registry),
         Arc::<KWinClient>::clone(&kwin),
         screens,
-    );
+    )
+    .with_hotkey_debounce(config.hotkey_debounce);
     // Both futures live across loop iterations, so a SIGTERM or bridge loss that fires while
     // a hotkey is being handled stays recorded.
     let shutdown = shutdown_signal()?;
