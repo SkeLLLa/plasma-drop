@@ -169,74 +169,83 @@ url = "https://github.com/sharkdp/fd/releases/download/v10.5.0/fd-v10.5.0-x86_64
 url_api = "https://api.github.com/repos/sharkdp/fd/releases/assets/530482901"
 
 [[tools."github:dmtrKovalenko/fff.nvim"]]
-version = "0.11.0"
+version = "0.12.1"
 backend = "github:dmtrKovalenko/fff.nvim"
-specifiers = ["0.11.0"]
-
-[tools."github:dmtrKovalenko/fff.nvim"."platforms.windows-x64"]
-checksum = "sha256:f706a44c55b9fce9c854f2dd426e64788ced848e8e1cd8538ad8d9fcdca2fe88"
-url = "https://github.com/dmtrKovalenko/fff/releases/download/v0.11.0/x86_64-pc-windows-msvc.dll"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff/releases/assets/578309711"
-
-[[tools."github:dmtrKovalenko/fff.nvim"]]
-version = "0.11.0"
-backend = "github:dmtrKovalenko/fff.nvim"
-specifiers = ["0.11.0"]
-
-[tools."github:dmtrKovalenko/fff.nvim".options]
-asset_pattern = "fff-mcp-aarch64-apple-darwin"
-
-[tools."github:dmtrKovalenko/fff.nvim"."platforms.macos-arm64"]
-checksum = "sha256:cc606d9418cfa7764376dcd7b32a33e6459a6cb9a4718be366b024dca6e9fead"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-aarch64-apple-darwin"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309710"
-
-[[tools."github:dmtrKovalenko/fff.nvim"]]
-version = "0.11.0"
-backend = "github:dmtrKovalenko/fff.nvim"
+specifiers = ["0.12.1"]
 
 [tools."github:dmtrKovalenko/fff.nvim".options]
 asset_pattern = "fff-mcp-aarch64-unknown-linux-musl"
 
 [tools."github:dmtrKovalenko/fff.nvim"."platforms.linux-arm64"]
-checksum = "sha256:35f8e05d6c865266bf451d13bfa5e1b0d98438fda7dc1c9bdbc1c6a83484577d"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-aarch64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309707"
+checksum = "sha256:b2038fda333f39bd1c57825a39b47c1356d589cdbaa6f59d03e2dcdcfe7c94ba"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-aarch64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619791"
 
 [tools."github:dmtrKovalenko/fff.nvim"."platforms.linux-arm64-musl"]
-checksum = "sha256:35f8e05d6c865266bf451d13bfa5e1b0d98438fda7dc1c9bdbc1c6a83484577d"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-aarch64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309707"
+checksum = "sha256:b2038fda333f39bd1c57825a39b47c1356d589cdbaa6f59d03e2dcdcfe7c94ba"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-aarch64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619791"
 
 [[tools."github:dmtrKovalenko/fff.nvim"]]
-version = "0.11.0"
+version = "0.12.1"
 backend = "github:dmtrKovalenko/fff.nvim"
-
-[tools."github:dmtrKovalenko/fff.nvim".options]
-asset_pattern = "fff-mcp-x86_64-apple-darwin"
-
-[tools."github:dmtrKovalenko/fff.nvim"."platforms.macos-x64"]
-checksum = "sha256:33377a8f96442ebc8b06d3bd2863cf66a520f97a33700e0fb85a09dd7988e862"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-x86_64-apple-darwin"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309709"
-
-[[tools."github:dmtrKovalenko/fff.nvim"]]
-version = "0.11.0"
-backend = "github:dmtrKovalenko/fff.nvim"
-specifiers = ["0.11.0"]
+specifiers = ["0.12.1"]
 
 [tools."github:dmtrKovalenko/fff.nvim".options]
 asset_pattern = "fff-mcp-x86_64-unknown-linux-musl"
 
 [tools."github:dmtrKovalenko/fff.nvim"."platforms.linux-x64"]
-checksum = "sha256:d1e8671f40c89c445aaa1728a21ec04b74be2e5f99091485caeabcc97f99aceb"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-x86_64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309693"
+checksum = "sha256:2ef46d026f1235191fd9ffddbac1394f7689e4bc35a24c99cb79da500e375b98"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-x86_64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619782"
 
 [tools."github:dmtrKovalenko/fff.nvim"."platforms.linux-x64-musl"]
-checksum = "sha256:d1e8671f40c89c445aaa1728a21ec04b74be2e5f99091485caeabcc97f99aceb"
-url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.11.0/fff-mcp-x86_64-unknown-linux-musl"
-url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/578309693"
+checksum = "sha256:2ef46d026f1235191fd9ffddbac1394f7689e4bc35a24c99cb79da500e375b98"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-x86_64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619782"
+
+[[tools."github:dmtrKovalenko/fff.nvim"]]
+version = "0.12.1"
+backend = "github:dmtrKovalenko/fff.nvim"
+specifiers = ["0.12.1"]
+
+[tools."github:dmtrKovalenko/fff.nvim".options]
+asset_pattern = "fff-mcp-aarch64-apple-darwin"
+
+[tools."github:dmtrKovalenko/fff.nvim"."platforms.macos-arm64"]
+checksum = "sha256:a4516eed7c82bcfef6e72b59f63d67d09e2c8e07d010d06897962a709b76ed7a"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619799"
+
+[[tools."github:dmtrKovalenko/fff.nvim"]]
+version = "0.12.1"
+backend = "github:dmtrKovalenko/fff.nvim"
+specifiers = ["0.12.1"]
+
+[tools."github:dmtrKovalenko/fff.nvim".options]
+asset_pattern = "fff-mcp-x86_64-apple-darwin"
+
+[tools."github:dmtrKovalenko/fff.nvim"."platforms.macos-x64"]
+checksum = "sha256:f23fad62d65c85b0f9a970e619ef4b5e66da325cc73908927b429709c77cf64d"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-mcp-x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619804"
+
+[[tools."github:dmtrKovalenko/fff.nvim"]]
+version = "0.12.1"
+backend = "github:dmtrKovalenko/fff.nvim"
+specifiers = ["0.12.1"]
+
+[tools."github:dmtrKovalenko/fff.nvim"."platforms.windows-x64"]
+checksum = "sha256:081fb00f12231b9fab3ad92339892b80bfcac0abaaf2827c5205037476eece04"
+checksum_source = "mise-versions"
+url = "https://github.com/dmtrKovalenko/fff.nvim/releases/download/v0.12.1/fff-c-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/dmtrKovalenko/fff.nvim/releases/assets/882619801"
 
 [[tools."github:fallow-rs/fallow"]]
 version = "3.37.0"
@@ -283,6 +292,53 @@ provenance = "github-attestations"
 checksum = "sha256:f20ad53eb2190e9ab04288a58068f568699757744fccf5adca216a5250789134"
 url = "https://github.com/fallow-rs/fallow/releases/download/v3.37.0/fallow-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/fallow-rs/fallow/releases/assets/682802512"
+provenance = "github-attestations"
+
+[[tools."github:jdx/arbitre"]]
+version = "3.1.0"
+backend = "github:jdx/arbitre"
+specifiers = ["3.1.0"]
+
+[tools."github:jdx/arbitre"."platforms.linux-arm64"]
+checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431484"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.linux-arm64-musl"]
+checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431484"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.linux-x64"]
+checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431481"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.linux-x64-musl"]
+checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431481"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.macos-arm64"]
+checksum = "sha256:930459d98e3006c5d1db3758971975f080d2e49600415a48c856d95f023f52e4"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431399"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.macos-x64"]
+checksum = "sha256:577a2c74be1db0b5051e024729a4c13ed2502eeb9cd6c3e703c5f6d57ba8cfcc"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431400"
+provenance = "github-attestations"
+
+[tools."github:jdx/arbitre"."platforms.windows-x64"]
+checksum = "sha256:90d7462c40342aff12c4205a388a400aa91ebeda896801b99ade879dbbd8f2fa"
+url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_windows_amd64.zip"
+url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431530"
 provenance = "github-attestations"
 
 [[tools."github:jdx/packslip"]]
@@ -377,53 +433,6 @@ provenance = "github-attestations"
 checksum = "sha256:da6c0b70c6c9610807bf796ea37f00cdeb2a70c7af7b6b949c5b84b2b8738986"
 url = "https://github.com/moznion/cccc/releases/download/v1.8.5/cccc-v1.8.5-x86_64-pc-windows-msvc.zip"
 url_api = "https://api.github.com/repos/moznion/cccc/releases/assets/683651471"
-provenance = "github-attestations"
-
-[[tools."github:jdx/arbitre"]]
-version = "3.1.0"
-backend = "github:jdx/arbitre"
-specifiers = ["3.1.0"]
-
-[tools."github:jdx/arbitre"."platforms.linux-arm64"]
-checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431484"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.linux-arm64-musl"]
-checksum = "sha256:e0adaa491c40591e6220c27c305124bcf9dde8d0c8dfd9264965a92e7b893156"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431484"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.linux-x64"]
-checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431481"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.linux-x64-musl"]
-checksum = "sha256:158fc62366da34cf3461e2b606ca64026c62bbc1c85b2e4b97d31a64ed9a13e9"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431481"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.macos-arm64"]
-checksum = "sha256:930459d98e3006c5d1db3758971975f080d2e49600415a48c856d95f023f52e4"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431399"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.macos-x64"]
-checksum = "sha256:577a2c74be1db0b5051e024729a4c13ed2502eeb9cd6c3e703c5f6d57ba8cfcc"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431400"
-provenance = "github-attestations"
-
-[tools."github:jdx/arbitre"."platforms.windows-x64"]
-checksum = "sha256:90d7462c40342aff12c4205a388a400aa91ebeda896801b99ade879dbbd8f2fa"
-url = "https://github.com/jdx/arbitre/releases/download/v3.1.0/arbitre_3.1.0_windows_amd64.zip"
-url_api = "https://api.github.com/repos/jdx/arbitre/releases/assets/903431530"
 provenance = "github-attestations"
 
 [[tools.jq]]
