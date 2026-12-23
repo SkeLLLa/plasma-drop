@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.19.0](https://github.com/SkeLLLa/plasma-drop/compare/v1.18.6...v1.19.0) - 2026-12-23
+
+### Added
+
+- *(config)* add configurable hotkey_debounce_ms
+
+### Other
+
+- exclude mise.lock from the packaged crate
+- *(mise)* bump fff.nvim to 0.12.1, use bin option, sort lockfile
+- *(config)* split log level and debounce parsing out of from_raw
+- *(ci)* replace jactionlint with arbitre 3.1.0
+
 ## [1.18.6](https://github.com/SkeLLLa/plasma-drop/compare/v1.18.5...v1.18.6) - 2026-12-20
 
 ### Other
