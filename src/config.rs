@@ -177,25 +177,8 @@ impl Config {
             bail!("config must contain at least one [[app]] entry");
         }
 
-        let log_level = match raw.log_level.as_deref() {
-            None => "error".to_string(),
-            Some(level) => {
-                let lower = level.trim().to_ascii_lowercase();
-                match lower.as_str() {
-                    "error" | "warn" | "info" | "debug" | "trace" | "off" => lower,
-                    other => bail!(
-                        "invalid log_level '{other}' (expected error/warn/info/debug/trace/off)"
-                    ),
-                }
-            }
-        };
-        let hotkey_debounce = match raw.hotkey_debounce_ms {
-            None => DEFAULT_HOTKEY_DEBOUNCE,
-            Some(ms) if ms > MAX_HOTKEY_DEBOUNCE_MS => {
-                bail!("hotkey_debounce_ms must not exceed {MAX_HOTKEY_DEBOUNCE_MS}")
-            }
-            Some(ms) => Duration::from_millis(u64::from(ms)),
-        };
+        let log_level = parse_log_level(raw.log_level.as_deref())?;
+        let hotkey_debounce = parse_hotkey_debounce(raw.hotkey_debounce_ms)?;
         let mut names = HashSet::new();
         let mut hotkeys = HashSet::new();
         let mut apps = Vec::with_capacity(raw.apps.len());
@@ -284,6 +267,27 @@ impl Config {
             log_level,
             hotkey_debounce,
         })
+    }
+}
+
+fn parse_log_level(raw: Option<&str>) -> Result<String> {
+    let Some(level) = raw else {
+        return Ok("error".to_string());
+    };
+    let lower = level.trim().to_ascii_lowercase();
+    match lower.as_str() {
+        "error" | "warn" | "info" | "debug" | "trace" | "off" => Ok(lower),
+        other => bail!("invalid log_level '{other}' (expected error/warn/info/debug/trace/off)"),
+    }
+}
+
+fn parse_hotkey_debounce(raw_ms: Option<u16>) -> Result<Duration> {
+    match raw_ms {
+        None => Ok(DEFAULT_HOTKEY_DEBOUNCE),
+        Some(ms) if ms > MAX_HOTKEY_DEBOUNCE_MS => {
+            bail!("hotkey_debounce_ms must not exceed {MAX_HOTKEY_DEBOUNCE_MS}")
+        }
+        Some(ms) => Ok(Duration::from_millis(u64::from(ms))),
     }
 }
 
