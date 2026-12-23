@@ -14,7 +14,8 @@ fd = "10.5.0"
 jq = "1.8.2"
 yq = "4.54.1"
 shellcheck = "0.11.0"
-jactionlint = "2.3.0"
+# GitHub workflow linter (formerly jactionlint).
+"github:jdx/arbitre" = "3.1.0"
 # Dependency licenses/bans/sources/advisories (`lint-deny`).
 cargo-deny = "0.20.2"
 # Tests for .ci/check-action-pins.sh (`lint-actions`; CI installs it with mise-action).
@@ -82,7 +83,7 @@ description = "shellcheck the CI and packaging scripts"
 run = "make lint-shell"
 
 [tasks.lint-actions]
-description = "jactionlint (with shellcheck) and the action pin check on the GitHub workflows"
+description = "arbitre (with shellcheck) and the action pin check on the GitHub workflows"
 run = "make lint-actions"
 
 [tasks.lint-deny]

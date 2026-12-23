@@ -38,9 +38,9 @@ lint-shell:
 	shellcheck -S info .ci/*.sh .ci/*.bats packaging/dist/*.sh
 
 # GitHub workflows and dependabot.yml, the action pin checker and the release helpers (tests
-# need bats). jactionlint also runs shellcheck on `run:` scripts when shellcheck is on PATH. Not
+# need bats). arbitre also runs shellcheck on `run:` scripts when shellcheck is on PATH. Not
 # part of `check`: CI runs it in its own job (ci.yml, actions-lint).
 lint-actions:
-	jactionlint
+	arbitre
 	bats .ci/check-action-pins.bats .ci/release.bats
 	.ci/check-action-pins.sh .github/workflows/*.yml

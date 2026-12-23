@@ -41,7 +41,7 @@ Common scripts:
 | Complexity ceilings (needs `cccc`) | `make lint-complexity` | `mise run lint-complexity` |
 | `KWin` script analysis (needs `fallow`) | `make lint-js` | `mise run lint-js` |
 | Shell lint | `make lint-shell` | `mise run lint-shell` |
-| Workflow lint and action pins (needs `jactionlint`, `bats`) | `make lint-actions` | `mise run lint-actions` |
+| Workflow lint and action pins (needs `arbitre`, `bats`) | `make lint-actions` | `mise run lint-actions` |
 | Full check | `make check` | `mise run check` |
 
 The full local verification entry point is:
