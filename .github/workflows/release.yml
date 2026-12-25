@@ -93,7 +93,7 @@ jobs:
 
       # Release workflows use no cache, so a poisoned PR cache can't reach a release build.
       - name: Install stable Rust with clippy and rustfmt
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: stable
           components: clippy,rustfmt
@@ -102,14 +102,14 @@ jobs:
 
       # `make check` includes lint-deny; same version as ci.yml's deny job and .mise.toml.
       - name: Install cargo-deny
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: cargo-deny@0.20.2
 
       # `make check` includes lint-complexity and lint-js. mise 2026.10.14, pinned by checksum;
       # mise.lock pins the tools (the action adds --locked).
       - name: Install cccc and fallow (versions from .mise.toml)
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
           version: 2026.10.14
           sha256: 50be7185bcf75929f01cc5630276bcb43ca367f7c5b176e2580903d28c611dc4
@@ -143,14 +143,14 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: stable
           cache: false
           build-warnings: warn
 
       - name: Install cargo-binstall
-        uses: cargo-bins/cargo-binstall@4d49f1d1ac88532b821c23d8f99c7ead3753d536 # v1.29.0
+        uses: cargo-bins/cargo-binstall@61bf47cba4e290bf1ba43faad383b29f44f7e5c6 # v1.30.0
 
       # Install via cargo-binstall like release-plz/action does: it picks the gnu build, while
       # install-action only ships musl builds, which fail parsing the changelog template since
@@ -282,7 +282,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: stable
           target: ${{ env.TARGET }}
@@ -415,7 +415,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: stable
           target: ${{ env.TARGET }}
@@ -490,7 +490,7 @@ jobs:
           persist-credentials: false
 
       - name: Install Rust toolchain
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: stable
           cache: false
@@ -546,7 +546,7 @@ jobs:
       contents: read
       pages: write # publish.yml's deploy job declares it; deploy is false here
       id-token: write
-    uses: ziptie-soft/pkg-pages/.github/workflows/publish.yml@3490cd5955c17ab9ec0e460b905a8ee079c5bc9f # v2.0.0
+    uses: ziptie-soft/pkg-pages/.github/workflows/publish.yml@04db37832ba76b2628af26756dbbed25fa9d94f6 # v2.1.0
     with:
       version: ${{ needs.release.outputs.version }}
       tag: ${{ needs.release.outputs.tag_name }}
@@ -707,7 +707,7 @@ jobs:
       # The checksums job attested them, hence attest: link.
       - name: Sign packslip manifest
         id: packslip
-        uses: jdx/packslip@512beebdbf8d4ecd2e60b4b4376909abcb49c609 # v1.12.0
+        uses: jdx/packslip@9c99dc0dc4b5607684826dfbb1ffbb1cb27f2041 # v1.12.1
         with:
           artifacts: dist/plasma-drop-*-unknown-linux-gnu.tar.gz
           bin: plasma-drop
@@ -758,7 +758,7 @@ jobs:
       # The version .mise.toml pins; install-action has no packslip manifest, so it uses
       # cargo-binstall.
       - name: Install packslip
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: packslip@1.11.1
 
@@ -888,7 +888,7 @@ jobs:
       # The Rust version crate-package used, so cargo packages the same bytes.
       - name: Install Rust toolchain
         if: ${{ steps.crate.outputs.publish == 'true' }}
-        uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2.0.1
+        uses: actions-rust-lang/setup-rust-toolchain@3f76200202540b8520e0c156f4476e06c333d410 # v2.0.2
         with:
           toolchain: ${{ needs.crate-package.outputs.rust }}
           cache: false
@@ -1006,7 +1006,7 @@ jobs:
           persist-credentials: false
 
       - name: Install packslip
-        uses: taiki-e/install-action@b1bff72f9b577aab3eca17ec2d85fb5926c2c457 # v2.90.19
+        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
         with:
           tool: packslip@1.11.1
 
@@ -1151,7 +1151,7 @@ jobs:
       # One name per attempt, so a re-run doesn't collide with an earlier attempt's artifact.
       - name: Upload the site
         if: ${{ steps.newest.outputs.deploy == 'true' }}
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           name: github-pages-${{ github.run_attempt }}
           path: site
