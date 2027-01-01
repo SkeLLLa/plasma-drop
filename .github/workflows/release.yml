@@ -102,14 +102,14 @@ jobs:
 
       # `make check` includes lint-deny; same version as ci.yml's deny job and .mise.toml.
       - name: Install cargo-deny
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: cargo-deny@0.20.2
 
       # `make check` includes lint-complexity and lint-js. mise 2026.10.14, pinned by checksum;
       # mise.lock pins the tools (the action adds --locked).
       - name: Install cccc and fallow (versions from .mise.toml)
-        uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           version: 2026.10.14
           sha256: 50be7185bcf75929f01cc5630276bcb43ca367f7c5b176e2580903d28c611dc4
@@ -150,7 +150,7 @@ jobs:
           build-warnings: warn
 
       - name: Install cargo-binstall
-        uses: cargo-bins/cargo-binstall@61bf47cba4e290bf1ba43faad383b29f44f7e5c6 # v1.30.0
+        uses: cargo-bins/cargo-binstall@7798e8ee46eeeed4ee36147331e6e758adb40222 # v1.31.0
 
       # Install via cargo-binstall like release-plz/action does: it picks the gnu build, while
       # install-action only ships musl builds, which fail parsing the changelog template since
@@ -707,7 +707,7 @@ jobs:
       # The checksums job attested them, hence attest: link.
       - name: Sign packslip manifest
         id: packslip
-        uses: jdx/packslip@9c99dc0dc4b5607684826dfbb1ffbb1cb27f2041 # v1.12.1
+        uses: jdx/packslip@0143771ed20a611e46ce3df90b8a60655a75af0b # v1.12.2
         with:
           artifacts: dist/plasma-drop-*-unknown-linux-gnu.tar.gz
           bin: plasma-drop
@@ -758,7 +758,7 @@ jobs:
       # The version .mise.toml pins; install-action has no packslip manifest, so it uses
       # cargo-binstall.
       - name: Install packslip
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: packslip@1.11.1
 
@@ -1006,7 +1006,7 @@ jobs:
           persist-credentials: false
 
       - name: Install packslip
-        uses: taiki-e/install-action@501bf3595e5fdb7b77ce4ef5d2296dfecfe6602c # v2.91.3
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: packslip@1.11.1
 
