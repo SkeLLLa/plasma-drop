@@ -82,7 +82,7 @@ jobs:
           build-warnings: warn
 
       - name: Install cargo-binstall
-        uses: cargo-bins/cargo-binstall@61bf47cba4e290bf1ba43faad383b29f44f7e5c6 # v1.30.0
+        uses: cargo-bins/cargo-binstall@7798e8ee46eeeed4ee36147331e6e758adb40222 # v1.31.0
 
       # Install via cargo-binstall like release-plz/action does: it picks the gnu build, while
       # install-action only ships musl builds, which fail parsing the changelog template since
